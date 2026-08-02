@@ -21,6 +21,10 @@ export function Terminal({ visible }: { visible: boolean }) {
   const termRef = useRef<XTerm | null>(null);
   const fitAddonRef = useRef<FitAddon | null>(null);
   const navigate = useNavigate();
+  // react-router's useNavigate returns a new function whenever the location
+  // changes, which would re-run the setup effect and reset the terminal if it
+  // were a dependency. Hold it in a ref so the effect still runs exactly once.
+  const navigateRef = useRef(navigate);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -78,7 +82,7 @@ export function Terminal({ visible }: { visible: boolean }) {
         state.pendingLink = undefined;
       }
       if (state.pendingNavigate) {
-        navigate(state.pendingNavigate);
+        navigateRef.current(state.pendingNavigate);
         state.pendingNavigate = undefined;
       }
       const isError = !handler || output.startsWith(`${name}: `);
