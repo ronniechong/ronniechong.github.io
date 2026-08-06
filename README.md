@@ -28,4 +28,3 @@ npm run test:e2e        # Playwright E2E (builds + serves dist on :4174)
 
 Shared mocks live in `src/mocks/handlers.ts`; per-test network overrides use
 `server.use()` (Vitest) or `network.use()` (Playwright).
-

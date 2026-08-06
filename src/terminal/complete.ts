@@ -19,14 +19,17 @@ export function complete(line: string, state: ShellState): string[] {
   const currentArg = endsWithSpace ? '' : tokens[tokens.length - 1];
 
   if (commandName === 'open') {
-    return projects.map((p) => p.slug).filter((slug) => slug.startsWith(currentArg));
+    return projects
+      .map((p) => p.slug)
+      .filter((slug) => slug.startsWith(currentArg));
   }
 
   if (!PATH_AWARE_COMMANDS.has(commandName)) return [];
 
   const lastSlash = currentArg.lastIndexOf('/');
   const dirPart = lastSlash === -1 ? '' : currentArg.slice(0, lastSlash);
-  const prefix = lastSlash === -1 ? currentArg : currentArg.slice(lastSlash + 1);
+  const prefix =
+    lastSlash === -1 ? currentArg : currentArg.slice(lastSlash + 1);
   const dirPath = dirPart ? resolvePath(state.cwd, dirPart) : state.cwd;
   const node = getNode(dirPath);
   if (!node || node.type !== 'dir') return [];

@@ -12,6 +12,7 @@ I spent 9+ years at OpenTable turning "email the restaurant and hope" into full-
 ## EXPERIENCE
 
 ### Software Engineering Manager / Principal Software Engineer
+
 OpenTable
 
 Spent 9+ years at OpenTable, starting as a pioneer engineer on Business Insights — building the interactive reporting dashboards and D3 data visualisations that helped restaurants make revenue and performance decisions.
@@ -25,6 +26,7 @@ Also built an internal AI skill plugin marketplace (Grafana, Confluence, Glean, 
 ---
 
 ### Senior Software Engineer
+
 Carsales
 
 Built B2B web applications and dealer admin portals for Australia-wide car dealerships, integrating with Carsales' listing APIs. Also dabbled in an early AI initiative using TensorFlow for car part recognition in photo classification — back when "AI" still needed the TensorFlow disclaimer.
@@ -32,6 +34,7 @@ Built B2B web applications and dealer admin portals for Australia-wide car deale
 ---
 
 ### Software Engineer
+
 Catch of the Day
 
 Led the responsive redesign of Catch of the Day and its sister sites for mobile, and built YumTable, a restaurant booking app with iOS and Android webview integration.
@@ -39,6 +42,7 @@ Led the responsive redesign of Catch of the Day and its sister sites for mobile,
 ---
 
 ### Front-End Developer
+
 Gee Digital
 
 Built small-to-medium responsive ecommerce and WordPress sites for agency clients.
@@ -46,6 +50,7 @@ Built small-to-medium responsive ecommerce and WordPress sites for agency client
 ---
 
 ### Lead Multimedia Developer
+
 Didasko Learning Resources
 
 Led technology direction across Moodle LMS and interactive Flash content for RTOs and TAFEs — yes, that Flash.

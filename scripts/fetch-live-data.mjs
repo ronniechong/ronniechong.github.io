@@ -22,7 +22,9 @@ const outFile = path.join(outDir, 'live.json');
 const headers = {
   Accept: 'application/vnd.github+json',
   'X-GitHub-Api-Version': '2022-11-28',
-  ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
+  ...(process.env.GITHUB_TOKEN
+    ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
+    : {}),
 };
 
 function parseFrontmatter(raw) {
@@ -56,7 +58,9 @@ function getTrackedRepos() {
 async function fetchJson(url) {
   const res = await fetch(url, { headers });
   if (!res.ok) {
-    throw new Error(`GitHub API ${url} failed: ${res.status} ${res.statusText}`);
+    throw new Error(
+      `GitHub API ${url} failed: ${res.status} ${res.statusText}`,
+    );
   }
   return res.json();
 }
@@ -67,10 +71,12 @@ async function fetchJson(url) {
 async function fetchCommitCount(repo, branch) {
   const res = await fetch(
     `https://api.github.com/repos/${repo}/commits?sha=${branch}&per_page=1`,
-    { headers }
+    { headers },
   );
   if (!res.ok) {
-    throw new Error(`commit count fetch failed for ${repo}: ${res.status} ${res.statusText}`);
+    throw new Error(
+      `commit count fetch failed for ${repo}: ${res.status} ${res.statusText}`,
+    );
   }
   const link = res.headers.get('link');
   if (!link) return 1; // single page of results = exactly 1 commit

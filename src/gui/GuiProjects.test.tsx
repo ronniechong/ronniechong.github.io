@@ -9,9 +9,13 @@ const count = vi.fn();
 describe('GuiProjects', () => {
   it('renders the projects heading and every project title', () => {
     renderApp('/app/projects');
-    expect(screen.getByRole('heading', { name: 'Projects' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Projects' }),
+    ).toBeInTheDocument();
     for (const project of projects) {
-      expect(screen.getByText(project.frontmatter.title ?? project.slug)).toBeInTheDocument();
+      expect(
+        screen.getByText(project.frontmatter.title ?? project.slug),
+      ).toBeInTheDocument();
     }
   });
 
@@ -19,7 +23,9 @@ describe('GuiProjects', () => {
     renderApp('/app/projects');
     const linked = projects.find((p) => p.frontmatter.link);
     if (!linked) return;
-    const link = screen.getByRole('link', { name: linked.frontmatter.title ?? linked.slug });
+    const link = screen.getByRole('link', {
+      name: linked.frontmatter.title ?? linked.slug,
+    });
     expect(link).toHaveAttribute('href', linked.frontmatter.link);
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
@@ -41,7 +47,9 @@ describe('GuiProjects', () => {
     const target = projects[0];
     const user = userEvent.setup();
     await user.click(
-      screen.getByRole('link', { name: target.frontmatter.title ?? target.slug }),
+      screen.getByRole('link', {
+        name: target.frontmatter.title ?? target.slug,
+      }),
     );
     expect(count).toHaveBeenCalledWith({
       path: `gui:project:${target.slug}`,

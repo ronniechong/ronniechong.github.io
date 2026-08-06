@@ -10,7 +10,9 @@ export function GuiPage({ slug }: { slug: string }) {
       <div
         className={styles.content}
         dangerouslySetInnerHTML={{
-          __html: page ? renderMarkdownHtml(page.body) : '<p>Content not found.</p>',
+          __html: page
+            ? renderMarkdownHtml(page.body)
+            : '<p>Content not found.</p>',
         }}
       />
     </GuiScreen>

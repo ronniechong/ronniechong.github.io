@@ -9,7 +9,9 @@ async function runStats(page: Page): Promise<void> {
 }
 
 test.describe('stats command (MSW-mocked /data/live.json)', () => {
-  test('renders the live data served by the shared MSW handlers', async ({ page }) => {
+  test('renders the live data served by the shared MSW handlers', async ({
+    page,
+  }) => {
     await page.goto('/');
     await runStats(page);
 
@@ -17,11 +19,18 @@ test.describe('stats command (MSW-mocked /data/live.json)', () => {
     await expect(page.locator('.xterm-rows')).toContainText('Train Tracker');
     await expect(page.locator('.xterm-rows')).toContainText('42 commits');
     await expect(page.locator('.xterm-rows')).toContainText('3 open issues');
-    await expect(page.locator('.xterm-rows')).toContainText('ronniechong/train-tracker');
+    await expect(page.locator('.xterm-rows')).toContainText(
+      'ronniechong/train-tracker',
+    );
   });
 
-  test('falls back gracefully when the live data endpoint fails', async ({ page, network }) => {
-    network.use(http.get('/data/live.json', () => HttpResponse.json({}, { status: 500 })));
+  test('falls back gracefully when the live data endpoint fails', async ({
+    page,
+    network,
+  }) => {
+    network.use(
+      http.get('/data/live.json', () => HttpResponse.json({}, { status: 500 })),
+    );
 
     await page.goto('/');
     await runStats(page);

@@ -13,8 +13,7 @@ export function GuiMenu() {
           <Link
             className={styles.menuLink}
             to="/app/about"
-            onClick={() => trackEvent('gui:menu:about')}
-          >
+            onClick={() => trackEvent('gui:menu:about')}>
             About
           </Link>
         </li>
@@ -22,8 +21,7 @@ export function GuiMenu() {
           <Link
             className={styles.menuLink}
             to="/app/resume"
-            onClick={() => trackEvent('gui:menu:resume')}
-          >
+            onClick={() => trackEvent('gui:menu:resume')}>
             Resume
           </Link>
         </li>
@@ -31,8 +29,7 @@ export function GuiMenu() {
           <Link
             className={styles.menuLink}
             to="/app/projects"
-            onClick={() => trackEvent('gui:menu:projects')}
-          >
+            onClick={() => trackEvent('gui:menu:projects')}>
             Projects
           </Link>
         </li>

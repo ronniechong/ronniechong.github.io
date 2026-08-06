@@ -89,11 +89,15 @@ export function Terminal({ visible }: { visible: boolean }) {
       if (output) {
         output
           .split('\n')
-          .forEach((outputLine) => term.write(`\r\n${isError ? red(outputLine) : outputLine}`));
+          .forEach((outputLine) =>
+            term.write(`\r\n${isError ? red(outputLine) : outputLine}`),
+          );
       }
     };
 
-    term.writeln("Oh hi, internet dweller. Type 'help' to get started. If terminal commands give you hives, just type 'gui' for a UI 😛");
+    term.writeln(
+      "Oh hi, internet dweller. Type 'help' to get started. If terminal commands give you hives, just type 'gui' for a UI 😛",
+    );
     term.write(prompt());
 
     const disposable = term.onData((data) => {

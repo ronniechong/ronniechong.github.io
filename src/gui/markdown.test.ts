@@ -8,7 +8,9 @@ describe('renderMarkdownHtml (GUI renderer)', () => {
   });
 
   it('renders links that open in a new tab', () => {
-    const output = renderMarkdownHtml('[LinkedIn](https://www.linkedin.com/in/ronniechong/)');
+    const output = renderMarkdownHtml(
+      '[LinkedIn](https://www.linkedin.com/in/ronniechong/)',
+    );
     expect(output).toContain(
       '<a href="https://www.linkedin.com/in/ronniechong/" target="_blank" rel="noopener noreferrer">LinkedIn</a>',
     );
@@ -24,7 +26,9 @@ describe('renderMarkdownHtml (GUI renderer)', () => {
 
   describe('link sanitization', () => {
     it('passes through safe URL schemes (http, https)', () => {
-      const output = renderMarkdownHtml('[GitHub](https://github.com/ronniechong)');
+      const output = renderMarkdownHtml(
+        '[GitHub](https://github.com/ronniechong)',
+      );
       expect(output).toContain('href="https://github.com/ronniechong"');
     });
 
@@ -40,13 +44,17 @@ describe('renderMarkdownHtml (GUI renderer)', () => {
     });
 
     it('strips data: URLs', () => {
-      const output = renderMarkdownHtml('[x](data:text/html,<script>alert(1)</script>)');
+      const output = renderMarkdownHtml(
+        '[x](data:text/html,<script>alert(1)</script>)',
+      );
       expect(output).not.toContain('data:');
       expect(output).not.toContain('<a');
     });
 
     it('HTML-escapes special characters in href', () => {
-      const output = renderMarkdownHtml('[x](https://example.com/"onmouseover="alert(1))');
+      const output = renderMarkdownHtml(
+        '[x](https://example.com/"onmouseover="alert(1))',
+      );
       // The embedded double-quote must be escaped so it can't break out of
       // the href attribute and inject an event handler.
       expect(output).toContain('&quot;');
@@ -59,7 +67,9 @@ describe('renderMarkdownHtml (GUI renderer)', () => {
     });
 
     it('HTML-escapes HTML in link labels', () => {
-      const output = renderMarkdownHtml('[<script>alert(1)</script>](https://example.com)');
+      const output = renderMarkdownHtml(
+        '[<script>alert(1)</script>](https://example.com)',
+      );
       expect(output).toContain('&lt;script&gt;');
       expect(output).not.toContain('<script>alert(1)</script>');
     });

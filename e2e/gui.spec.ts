@@ -4,13 +4,17 @@ test.describe('GUI', () => {
   test('menu navigates through pages and back', async ({ page }) => {
     await page.goto('/app');
 
-    await expect(page.getByText('Pick a page below, or head back to the terminal.')).toBeVisible();
+    await expect(
+      page.getByText('Pick a page below, or head back to the terminal.'),
+    ).toBeVisible();
 
     await page.getByRole('link', { name: 'About' }).click();
     await expect(page.getByRole('heading', { name: 'About Me' })).toBeVisible();
 
     await page.getByRole('link', { name: '← Back to menu' }).click();
-    await expect(page.getByText('Pick a page below, or head back to the terminal.')).toBeVisible();
+    await expect(
+      page.getByText('Pick a page below, or head back to the terminal.'),
+    ).toBeVisible();
 
     await page.getByRole('link', { name: 'Projects' }).click();
     await expect(page.getByRole('heading', { name: 'Projects' })).toBeVisible();
@@ -32,11 +36,17 @@ test.describe('GUI', () => {
 
   test('unknown routes show the 404 page', async ({ page }) => {
     await page.goto('/app/this-does-not-exist');
-    await expect(page.getByRole('heading', { name: /You broke me/ })).toBeVisible();
-    await expect(page.getByRole('link', { name: '← Back to menu' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: /You broke me/ }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('link', { name: '← Back to menu' }),
+    ).toBeVisible();
   });
 
-  test('projects render every card with its external link', async ({ page }) => {
+  test('projects render every card with its external link', async ({
+    page,
+  }) => {
     await page.goto('/app/projects');
     await expect(page.getByRole('heading', { name: 'Projects' })).toBeVisible();
 

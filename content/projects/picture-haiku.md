@@ -4,6 +4,7 @@ link: https://picture-haiku.vercel.app/
 repo: ronniechong/picture-haiku
 added: 2026-07-13
 ---
+
 # Picture Haiku
 
 Take or upload a photo and Gemini AI generates a witty title and 5-7-5

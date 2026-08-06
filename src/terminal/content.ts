@@ -6,7 +6,10 @@ export interface ContentEntry {
 
 // Hand-rolled: our frontmatter is flat key: value pairs, so a full YAML
 // parser (gray-matter pulls in js-yaml's eval-based engine) is unneeded.
-function parseFrontmatter(raw: string): { data: Record<string, string>; content: string } {
+function parseFrontmatter(raw: string): {
+  data: Record<string, string>;
+  content: string;
+} {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
   if (!match) return { data: {}, content: raw };
   const [, frontmatter, content] = match;
@@ -40,7 +43,9 @@ function loadCollection(rawModules: Record<string, string>): ContentEntry[] {
 // this never throws on a project file someone forgets to date.
 function sortProjectsByAddedDesc(entries: ContentEntry[]): ContentEntry[] {
   return [...entries].sort((a, b) => {
-    const dateDiff = (b.frontmatter.added ?? '').localeCompare(a.frontmatter.added ?? '');
+    const dateDiff = (b.frontmatter.added ?? '').localeCompare(
+      a.frontmatter.added ?? '',
+    );
     return dateDiff !== 0 ? dateDiff : a.slug.localeCompare(b.slug);
   });
 }
@@ -66,7 +71,9 @@ const notFoundModules = import.meta.glob('/content/404.md', {
 }) as Record<string, string>;
 
 export const pages: ContentEntry[] = loadCollection(pageModules);
-export const projects: ContentEntry[] = sortProjectsByAddedDesc(loadCollection(projectModules));
+export const projects: ContentEntry[] = sortProjectsByAddedDesc(
+  loadCollection(projectModules),
+);
 
 export const notFound: ContentEntry = (() => {
   const raw = Object.values(notFoundModules)[0] ?? '';

@@ -19,12 +19,16 @@ describe('renderMarkdown (terminal renderer)', () => {
   });
 
   it('renders fenced code blocks yellow', () => {
-    expect(renderMarkdown('```\nconst x = 1\n```')).toBe(`${yellow('const x = 1')}`);
+    expect(renderMarkdown('```\nconst x = 1\n```')).toBe(
+      `${yellow('const x = 1')}`,
+    );
   });
 
   it('renders links as clickable OSC 8 hyperlinks', () => {
     const output = renderMarkdown('[docs](https://example.com)');
-    expect(output).toContain(linkStyle('\x1b]8;;https://example.com\x07docs\x1b]8;;\x07'));
+    expect(output).toContain(
+      linkStyle('\x1b]8;;https://example.com\x07docs\x1b]8;;\x07'),
+    );
   });
 
   it('renders lists as indented bullets', () => {

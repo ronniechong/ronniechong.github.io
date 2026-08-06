@@ -43,11 +43,15 @@ marked.use({
     // Default renderer HTML-escapes plain text (&, <, > etc.) for HTML
     // output; we're rendering to a terminal, not HTML, so skip that.
     text(token) {
-      return 'tokens' in token && token.tokens ? this.parser.parseInline(token.tokens) : token.text;
+      return 'tokens' in token && token.tokens
+        ? this.parser.parseInline(token.tokens)
+        : token.text;
     },
   },
 });
 
 export function renderMarkdown(source: string): string {
-  return (marked.parse(source, { async: false }) as string).replace(/\n{3,}/g, '\n\n').trimEnd();
+  return (marked.parse(source, { async: false }) as string)
+    .replace(/\n{3,}/g, '\n\n')
+    .trimEnd();
 }

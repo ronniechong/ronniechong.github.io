@@ -12,14 +12,19 @@ export interface ShellState {
   pendingNavigate?: string;
 }
 
-export type CommandHandler = (args: string[], state: ShellState) => string | Promise<string>;
+export type CommandHandler = (
+  args: string[],
+  state: ShellState,
+) => string | Promise<string>;
 
-const CONTACT_URL = 'https://github.com/ronniechong/ronniechong.github.io/issues/new';
+const CONTACT_URL =
+  'https://github.com/ronniechong/ronniechong.github.io/issues/new';
 
 function ls(args: string[], state: ShellState): string {
   const target = args[0] ? resolvePath(state.cwd, args[0]) : state.cwd;
   const node = getNode(target);
-  if (!node) return `ls: no such file or directory: ${args[0] ?? formatPath(target)}`;
+  if (!node)
+    return `ls: no such file or directory: ${args[0] ?? formatPath(target)}`;
   if (node.type === 'file') return target[target.length - 1] ?? '';
   // Not alphabetized — DirNode.children already reflects the intended
   // display order (pages alphabetical, projects newest-first; see
@@ -84,7 +89,9 @@ interface LiveData {
 // Coarse "time ago" — this is a portfolio's commit-freshness indicator, not
 // a precise calendar, so month/year buckets use flat 30/365-day divisors.
 function formatAge(dateStr: string): string {
-  const minutes = Math.floor((Date.now() - new Date(dateStr).getTime()) / 60000);
+  const minutes = Math.floor(
+    (Date.now() - new Date(dateStr).getTime()) / 60000,
+  );
   if (minutes < 1) return 'just now';
   if (minutes < 60) return `${minutes}m ago`;
   const hours = Math.floor(minutes / 60);
@@ -107,9 +114,13 @@ async function stats(): Promise<string> {
   }
   const lines = data.projects.map(
     (p) =>
-      `${p.label} (${p.repo})\n  branch ${p.defaultBranch} · ${formatAge(p.lastCommitDate)} · "${p.lastCommitMessage}"\n  ${p.commitCount} commits · ${p.openIssueCount} open issues`
+      `${p.label} (${p.repo})\n  branch ${p.defaultBranch} · ${formatAge(p.lastCommitDate)} · "${p.lastCommitMessage}"\n  ${p.commitCount} commits · ${p.openIssueCount} open issues`,
   );
-  return [`Live stats as of ${formatAge(data.generatedAt)}:`, '', ...lines].join('\n');
+  return [
+    `Live stats as of ${formatAge(data.generatedAt)}:`,
+    '',
+    ...lines,
+  ].join('\n');
 }
 
 function whoami(): string {

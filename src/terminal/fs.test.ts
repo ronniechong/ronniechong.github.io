@@ -8,7 +8,10 @@ describe('resolvePath', () => {
   });
 
   it('resolves an absolute path from the root regardless of cwd', () => {
-    expect(resolvePath(['projects'], '/pages/about.md')).toEqual(['pages', 'about.md']);
+    expect(resolvePath(['projects'], '/pages/about.md')).toEqual([
+      'pages',
+      'about.md',
+    ]);
   });
 
   it('treats the empty string as the cwd', () => {
@@ -20,7 +23,10 @@ describe('resolvePath', () => {
   });
 
   it('pops one level per ".."', () => {
-    expect(resolvePath(['pages', 'nested'], '../about.md')).toEqual(['pages', 'about.md']);
+    expect(resolvePath(['pages', 'nested'], '../about.md')).toEqual([
+      'pages',
+      'about.md',
+    ]);
     expect(resolvePath(['pages'], '../projects')).toEqual(['projects']);
   });
 
@@ -62,11 +68,13 @@ describe('getNode', () => {
 
   it('exposes every page and project slug as a .md file', () => {
     const pagesNode = getNode(['pages']);
-    const pageNames = pagesNode?.type === 'dir' ? Object.keys(pagesNode.children) : [];
+    const pageNames =
+      pagesNode?.type === 'dir' ? Object.keys(pagesNode.children) : [];
     expect(pageNames).toEqual(pages.map((p) => `${p.slug}.md`));
 
     const projectsNode = getNode(['projects']);
-    const projectNames = projectsNode?.type === 'dir' ? Object.keys(projectsNode.children) : [];
+    const projectNames =
+      projectsNode?.type === 'dir' ? Object.keys(projectsNode.children) : [];
     expect(projectNames).toEqual(projects.map((p) => `${p.slug}.md`));
   });
 });

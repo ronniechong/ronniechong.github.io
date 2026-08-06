@@ -9,7 +9,9 @@ const pagesState: ShellState = { cwd: ['pages'] };
 
 describe('complete — command names', () => {
   it('completes an empty line to every command', () => {
-    expect(complete('', rootState).sort()).toEqual(Object.keys(commands).sort());
+    expect(complete('', rootState).sort()).toEqual(
+      Object.keys(commands).sort(),
+    );
   });
 
   it('completes a partial command name', () => {
@@ -18,7 +20,9 @@ describe('complete — command names', () => {
   });
 
   it('returns every command sharing the prefix', () => {
-    expect(complete('c', rootState).sort()).toEqual(['cat', 'cd', 'clear', 'contact'].sort());
+    expect(complete('c', rootState).sort()).toEqual(
+      ['cat', 'cd', 'clear', 'contact'].sort(),
+    );
   });
 
   it('returns nothing for a prefix with no matches', () => {

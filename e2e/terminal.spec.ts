@@ -24,8 +24,12 @@ test.describe('terminal', () => {
   test('help lists the available commands', async ({ page }) => {
     await page.goto('/');
     await runCommand(page, 'help');
-    await expect(page.locator('.xterm-rows')).toContainText('list available commands');
-    await expect(page.locator('.xterm-rows')).toContainText('live commit/issue stats');
+    await expect(page.locator('.xterm-rows')).toContainText(
+      'list available commands',
+    );
+    await expect(page.locator('.xterm-rows')).toContainText(
+      'live commit/issue stats',
+    );
     await expect(page.locator('.xterm-rows')).toContainText('whoami');
   });
 
@@ -54,7 +58,9 @@ test.describe('terminal', () => {
     await expect(page.locator('.xterm-rows')).toContainText('About Me');
   });
 
-  test('tab completion expands partial commands and paths', async ({ page }) => {
+  test('tab completion expands partial commands and paths', async ({
+    page,
+  }) => {
     await page.goto('/');
 
     await page.locator('.xterm-helper-textarea').focus();
@@ -62,7 +68,9 @@ test.describe('terminal', () => {
     await page.keyboard.press('Tab');
     // 'ca' completes to 'cat '; running it with no args prints the usage hint.
     await page.keyboard.press('Enter');
-    await expect(page.locator('.xterm-rows')).toContainText('cat: missing file name');
+    await expect(page.locator('.xterm-rows')).toContainText(
+      'cat: missing file name',
+    );
 
     await page.locator('.xterm-helper-textarea').focus();
     await page.keyboard.type('cd pr');
@@ -95,7 +103,9 @@ test.describe('terminal', () => {
     await page.goto('/');
     await runCommand(page, 'gui');
     await expect(page).toHaveURL(/\/app$/);
-    await expect(page.getByText('Pick a page below, or head back to the terminal.')).toBeVisible();
+    await expect(
+      page.getByText('Pick a page below, or head back to the terminal.'),
+    ).toBeVisible();
   });
 
   test('terminal state survives a round-trip to the GUI', async ({ page }) => {
@@ -106,7 +116,9 @@ test.describe('terminal', () => {
 
     await runCommand(page, 'gui');
     await expect(page).toHaveURL(/\/app$/);
-    await expect(page.getByRole('link', { name: '← Back to terminal' })).toBeVisible();
+    await expect(
+      page.getByRole('link', { name: '← Back to terminal' }),
+    ).toBeVisible();
 
     await page.getByRole('link', { name: '← Back to terminal' }).click();
     await expect(page).toHaveURL(/\/$/);

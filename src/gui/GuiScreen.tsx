@@ -9,7 +9,11 @@ interface GuiScreenProps {
   showBackToMenu?: boolean;
 }
 
-export function GuiScreen({ children, screenName, showBackToMenu = true }: GuiScreenProps) {
+export function GuiScreen({
+  children,
+  screenName,
+  showBackToMenu = true,
+}: GuiScreenProps) {
   return (
     <div className={styles.page}>
       <div className={styles.container}>
@@ -19,16 +23,14 @@ export function GuiScreen({ children, screenName, showBackToMenu = true }: GuiSc
             <Link
               className={styles.backLink}
               to="/app"
-              onClick={() => trackEvent(`gui:back-to-menu:${screenName}`)}
-            >
+              onClick={() => trackEvent(`gui:back-to-menu:${screenName}`)}>
               ← Back to menu
             </Link>
           )}
           <Link
             className={styles.backLink}
             to="/"
-            onClick={() => trackEvent(`gui:back-to-terminal:${screenName}`)}
-          >
+            onClick={() => trackEvent(`gui:back-to-terminal:${screenName}`)}>
             ← Back to terminal
           </Link>
         </div>

@@ -7,7 +7,9 @@ import { renderWithRouter } from '../test/utils';
 describe('GuiPage', () => {
   it('renders the about page content from markdown', () => {
     renderWithRouter(<GuiPage slug="about" />, '/app/about');
-    expect(screen.getByRole('heading', { name: 'About Me' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'About Me' }),
+    ).toBeInTheDocument();
     expect(screen.getByText(/internet dweller/)).toBeInTheDocument();
   });
 
@@ -19,8 +21,12 @@ describe('GuiPage', () => {
 
   it('renders headings and bare URLs from the markdown body', () => {
     renderWithRouter(<GuiPage slug="about" />, '/app/about');
-    expect(screen.getByRole('heading', { name: 'Linkedin' })).toBeInTheDocument();
-    expect(screen.getByText('https://www.linkedin.com/in/ronniechong/')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Linkedin' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('https://www.linkedin.com/in/ronniechong/'),
+    ).toBeInTheDocument();
   });
 
   it('shows a fallback for an unknown slug', () => {

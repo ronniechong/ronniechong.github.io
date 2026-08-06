@@ -4,6 +4,7 @@ link: https://ronniechong.com/museum-of-hallucinations/
 repo: ronniechong/museum-of-hallucinations
 added: 2026-07-28
 ---
+
 # Museum of Hallucinations
 
 A public gallery that exhibits confidently wrong LLM answers as works
