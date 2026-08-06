@@ -1,5 +1,5 @@
 // Runs in CI after `vite build`, writes dist/data/live.json so the deployed
-// static site can fetch it at runtime (Milestone 4's `stats` command).
+// static site can fetch it at runtime (the `stats` command).
 // Tracked repos come from content/projects/*.md's `repo:` frontmatter —
 // same "no registry changes" pattern as the rest of the site, so adding a
 // project file is enough to also track its live stats.
@@ -13,7 +13,7 @@ const outDir = path.join(rootDir, 'dist', 'data');
 const outFile = path.join(outDir, 'live.json');
 
 // Unauthenticated public API calls are capped at 60 req/hr *per IP* — easy
-// to exhaust from a shared address (confirmed locally on the first call).
+// to exhaust from a shared address.
 // GitHub Actions runners share IP ranges across many concurrent workflows
 // worldwide and hit this constantly, so this uses the GITHUB_TOKEN Actions
 // auto-injects into every workflow run (5000 req/hr, zero secret to create
