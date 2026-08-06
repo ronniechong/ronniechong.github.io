@@ -157,5 +157,9 @@ export function Terminal({ visible }: { visible: boolean }) {
     }
   }, [visible]);
 
-  return <div ref={containerRef} className={styles.terminal} />;
+  return (
+    <div className={styles.wrapper}>
+      <div ref={containerRef} className={styles.terminal} />
+    </div>
+  );
 }

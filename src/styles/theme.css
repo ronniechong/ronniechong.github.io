@@ -16,8 +16,9 @@ body,
 
 html,
 body {
-  /* xterm's fitAddon can render its canvas a few px wider than its fitted
-     container on narrow viewports; clip at the page level rather than
-     patching xterm's internal column math. */
-  overflow-x: hidden;
+  /* xterm's fitAddon can render its canvas a few px wider/taller than its
+     fitted container. Clip at the page level so scrolling always happens
+     inside xterm's own viewport (real terminal feel) rather than the
+     browser taking over and scrolling the whole page. */
+  overflow: hidden;
 }
