@@ -1,5 +1,5 @@
-import { pages, projects } from './content';
-import type { ContentEntry } from './content';
+import { pages, projects } from '../data/content';
+import type { ContentEntry } from '../data/content';
 
 export interface FileNode {
   type: 'file';

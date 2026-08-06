@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { resolvePath, getNode, formatPath } from './fs';
-import { pages, projects } from './content';
+import { pages, projects } from '../data/content';
 
 describe('resolvePath', () => {
   it('resolves a plain name against the cwd', () => {

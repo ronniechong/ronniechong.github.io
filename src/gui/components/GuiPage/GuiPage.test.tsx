@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { screen } from '@testing-library/react';
-import { renderApp } from '../test/utils';
+import { renderApp } from '../../../test/utils';
 import { GuiPage } from './GuiPage';
-import { renderWithRouter } from '../test/utils';
+import { renderWithRouter } from '../../../test/utils';
 
 describe('GuiPage', () => {
   it('renders the about page content from markdown', () => {

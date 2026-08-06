@@ -1,5 +1,5 @@
-import { getNode, resolvePath } from './fs';
-import { projects } from './content';
+import { getNode, resolvePath } from '../lib/fs';
+import { projects } from '../data/content';
 import { commands, type ShellState } from './commands';
 
 const PATH_AWARE_COMMANDS = new Set(['ls', 'cd', 'cat']);

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { GuiScreen } from './GuiScreen';
-import { trackEvent } from '../analytics';
-import styles from './Gui.module.css';
+import { GuiScreen } from '../GuiScreen/GuiScreen';
+import { trackEvent } from '../../../analytics';
+import styles from '../../styles/Gui.module.css';
 
 export function GuiMenu() {
   return (

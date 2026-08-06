@@ -1,7 +1,7 @@
-import { notFound } from '../terminal/content';
-import { renderMarkdownHtml } from './markdown';
-import { GuiScreen } from './GuiScreen';
-import styles from './Gui.module.css';
+import { notFound } from '../../../terminal/data/content';
+import { renderMarkdownHtml } from '../../lib/markdown';
+import { GuiScreen } from '../GuiScreen/GuiScreen';
+import styles from '../../styles/Gui.module.css';
 
 export function Gui404() {
   return (

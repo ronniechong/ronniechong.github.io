@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { trackEvent } from '../analytics';
-import styles from './Gui.module.css';
+import { trackEvent } from '../../../analytics';
+import styles from '../../styles/Gui.module.css';
 
 interface GuiScreenProps {
   children: ReactNode;

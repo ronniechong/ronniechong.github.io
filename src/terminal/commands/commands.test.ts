@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { http, HttpResponse } from 'msw';
 import { commands, type ShellState } from './commands';
-import { server } from '../mocks/server';
-import { pages, projects } from './content';
+import { server } from '../../mocks/server';
+import { pages, projects } from '../data/content';
 
 function freshState(): ShellState {
   return { cwd: [] };

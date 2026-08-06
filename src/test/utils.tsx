@@ -1,10 +1,10 @@
 import type { ReactElement } from 'react';
 import { render } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { GuiMenu } from '../gui/GuiMenu';
-import { GuiPage } from '../gui/GuiPage';
-import { GuiProjects } from '../gui/GuiProjects';
-import { Gui404 } from '../gui/Gui404';
+import { GuiMenu } from '../gui/components/GuiMenu/GuiMenu';
+import { GuiPage } from '../gui/components/GuiPage/GuiPage';
+import { GuiProjects } from '../gui/components/GuiProjects/GuiProjects';
+import { Gui404 } from '../gui/components/Gui404/Gui404';
 
 // Mirrors the route table in App.tsx, swapped to MemoryRouter so component
 // tests can drive navigation without a real browser. (The Terminal is left out

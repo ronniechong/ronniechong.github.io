@@ -1,8 +1,8 @@
-import { projects } from '../terminal/content';
-import { renderMarkdownHtml } from './markdown';
-import { GuiScreen } from './GuiScreen';
-import { trackEvent } from '../analytics';
-import styles from './Gui.module.css';
+import { projects } from '../../../terminal/data/content';
+import { renderMarkdownHtml } from '../../lib/markdown';
+import { GuiScreen } from '../GuiScreen/GuiScreen';
+import { trackEvent } from '../../../analytics';
+import styles from '../../styles/Gui.module.css';
 
 // Project bodies open with a `# Title` heading for the terminal's `cat`/
 // `open` output; the GUI already shows the title as the link above, so

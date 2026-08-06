@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { complete, replaceLastToken } from './complete';
 import type { ShellState } from './commands';
 import { commands } from './commands';
-import { projects } from './content';
+import { projects } from '../data/content';
 
 const rootState: ShellState = { cwd: [] };
 const pagesState: ShellState = { cwd: ['pages'] };

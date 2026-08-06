@@ -3,12 +3,12 @@ import { useNavigate } from 'react-router-dom';
 import { Terminal as XTerm } from '@xterm/xterm';
 import { FitAddon } from '@xterm/addon-fit';
 import '@xterm/xterm/css/xterm.css';
-import { commands, type ShellState } from './commands';
-import { formatPath } from './fs';
-import { complete, replaceLastToken } from './complete';
-import { green, dimGray, cyan, red } from './colors';
-import { trackEvent } from '../analytics';
-import styles from './Terminal.module.css';
+import { commands, type ShellState } from '../commands/commands';
+import { formatPath } from '../lib/fs';
+import { complete, replaceLastToken } from '../commands/complete';
+import { green, dimGray, cyan, red } from '../lib/colors';
+import { trackEvent } from '../../analytics';
+import styles from '../styles/Terminal.module.css';
 
 const BACKSPACE = '';
 const ENTER = '\r';

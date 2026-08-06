@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { screen } from '@testing-library/react';
-import { renderApp } from '../test/utils';
+import { renderApp } from '../../../test/utils';
 
 describe('Gui404', () => {
   it('renders the not-found content for an unknown route', () => {

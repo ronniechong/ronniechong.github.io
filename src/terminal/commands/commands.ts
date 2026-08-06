@@ -1,6 +1,6 @@
-import { getNode, resolvePath, formatPath } from './fs';
-import { getProject } from './content';
-import { renderMarkdown } from './markdown';
+import { getNode, resolvePath, formatPath } from '../lib/fs';
+import { getProject } from '../data/content';
+import { renderMarkdown } from '../lib/markdown';
 
 export interface ShellState {
   cwd: string[];

@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { renderApp } from '../test/utils';
-import { projects } from '../terminal/content';
+import { renderApp } from '../../../test/utils';
+import { projects } from '../../../terminal/data/content';
 
 const count = vi.fn();
 
