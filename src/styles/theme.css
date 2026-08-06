@@ -14,11 +14,13 @@ body,
   background: var(--terminal-bg);
 }
 
-html,
-body {
+html.terminal-route,
+body.terminal-route {
   /* xterm's fitAddon can render its canvas a few px wider/taller than its
      fitted container. Clip at the page level so scrolling always happens
      inside xterm's own viewport (real terminal feel) rather than the
-     browser taking over and scrolling the whole page. */
+     browser taking over and scrolling the whole page. Scoped to the
+     terminal route only — GUI routes (e.g. /app/projects) need normal
+     page scroll for content taller than the viewport. */
   overflow: hidden;
 }
