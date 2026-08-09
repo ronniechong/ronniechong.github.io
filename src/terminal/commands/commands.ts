@@ -1,6 +1,7 @@
 import { getNode, resolvePath, formatPath } from '../lib/fs';
 import { getProject } from '../data/content';
 import { renderMarkdown } from '../lib/markdown';
+import { bold, cyan, dimGray } from '../lib/colors';
 
 export interface ShellState {
   cwd: string[];
@@ -114,12 +115,12 @@ async function stats(): Promise<string> {
   }
   const lines = data.projects.map(
     (p) =>
-      `${p.label} (${p.repo})\n  branch ${p.defaultBranch} · ${formatAge(p.lastCommitDate)} · "${p.lastCommitMessage}"\n  ${p.commitCount} commits · ${p.openIssueCount} open issues`,
+      `${bold(cyan(p.label))} ${dimGray(`(${p.repo})`)}\n${dimGray(`  branch ${p.defaultBranch} · ${formatAge(p.lastCommitDate)} · "${p.lastCommitMessage}"`)}\n${dimGray(`  ${p.commitCount} commits · ${p.openIssueCount} open issues`)}`,
   );
   return [
-    `Live stats as of ${formatAge(data.generatedAt)}:`,
+    bold(`Live stats as of ${formatAge(data.generatedAt)}:`),
     '',
-    ...lines,
+    lines.join('\n'),
   ].join('\n');
 }
 
