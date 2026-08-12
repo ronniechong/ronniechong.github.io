@@ -5,6 +5,7 @@ import { GuiMenu } from './gui/components/GuiMenu/GuiMenu';
 import { GuiPage } from './gui/components/GuiPage/GuiPage';
 import { GuiProjects } from './gui/components/GuiProjects/GuiProjects';
 import { Gui404 } from './gui/components/Gui404/Gui404';
+import styles from './App.module.css';
 
 function AppShell() {
   const { pathname } = useLocation();
@@ -21,16 +22,25 @@ function AppShell() {
     <>
       {/* Terminal stays mounted across GUI navigation (hidden via CSS, not
           unmounted) so its cwd/command history survive a round-trip to /app. */}
-      <div style={{ display: showTerminal ? 'block' : 'none' }}>
+      <div
+        className={showTerminal ? styles.terminalWrapper : undefined}
+        style={{ display: showTerminal ? 'block' : 'none' }}
+      >
         <Terminal visible={showTerminal} />
       </div>
       <Routes>
         <Route path="/" element={null} />
-        <Route path="/app" element={<GuiMenu />} />
-        <Route path="/app/about" element={<GuiPage slug="about" />} />
-        <Route path="/app/resume" element={<GuiPage slug="resume" />} />
-        <Route path="/app/projects" element={<GuiProjects />} />
-        <Route path="*" element={<Gui404 />} />
+        <Route path="/app" element={<GuiMenu key={pathname} />} />
+        <Route
+          path="/app/about"
+          element={<GuiPage key={pathname} slug="about" />}
+        />
+        <Route
+          path="/app/resume"
+          element={<GuiPage key={pathname} slug="resume" />}
+        />
+        <Route path="/app/projects" element={<GuiProjects key={pathname} />} />
+        <Route path="*" element={<Gui404 key={pathname} />} />
       </Routes>
     </>
   );
