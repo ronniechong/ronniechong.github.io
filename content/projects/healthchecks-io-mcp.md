@@ -1,5 +1,5 @@
 ---
-title: healthchecks-io-mcp
+title: Healthchecks.io MCP
 link: https://www.npmjs.com/package/@digitalronin/healthchecks-io-mcp
 repo: ronniechong/healthchecks-io-mcp
 added: 2026-08-09
