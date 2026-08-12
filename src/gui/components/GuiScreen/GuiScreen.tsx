@@ -23,14 +23,16 @@ export function GuiScreen({
             <Link
               className={styles.backLink}
               to="/app"
-              onClick={() => trackEvent(`gui:back-to-menu:${screenName}`)}>
+              onClick={() => trackEvent(`gui:back-to-menu:${screenName}`)}
+            >
               ← Back to menu
             </Link>
           )}
           <Link
             className={styles.backLink}
             to="/"
-            onClick={() => trackEvent(`gui:back-to-terminal:${screenName}`)}>
+            onClick={() => trackEvent(`gui:back-to-terminal:${screenName}`)}
+          >
             ← Back to terminal
           </Link>
         </div>

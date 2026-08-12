@@ -25,7 +25,8 @@ export function GuiProjects() {
                 href={link}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackEvent(`gui:project:${project.slug}`)}>
+                onClick={() => trackEvent(`gui:project:${project.slug}`)}
+              >
                 {title ?? project.slug}
               </a>
             ) : (
