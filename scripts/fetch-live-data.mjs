@@ -50,9 +50,12 @@ function getTrackedRepos() {
     .map((f) => {
       const raw = readFileSync(path.join(projectsDir, f), 'utf8');
       const fm = parseFrontmatter(raw);
-      return fm.repo ? { repo: fm.repo, label: fm.title ?? fm.repo } : null;
+      return fm.repo
+        ? { repo: fm.repo, label: fm.title ?? fm.repo, added: fm.added ?? '' }
+        : null;
     })
-    .filter(Boolean);
+    .filter(Boolean)
+    .sort((a, b) => b.added.localeCompare(a.added));
 }
 
 async function fetchJson(url) {
